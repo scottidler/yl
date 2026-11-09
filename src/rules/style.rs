@@ -334,7 +334,7 @@ impl Rule for IndentationRule {
                 let _in_sequence = true;
                 if indent_sequences {
                     // Sequence items should be indented
-                    if actual_indent % spaces != 0 {
+                    if !actual_indent.is_multiple_of(spaces) {
                         problems.push(Problem::new(
                             line_number,
                             1,
@@ -346,7 +346,7 @@ impl Rule for IndentationRule {
                 }
             } else {
                 // Regular key-value pairs
-                if actual_indent % spaces != 0 {
+                if !actual_indent.is_multiple_of(spaces) {
                     problems.push(Problem::new(
                         line_number,
                         1,
@@ -426,7 +426,7 @@ mod tests {
     use super::*;
     use std::path::PathBuf;
 
-    fn create_test_context<'a>(content: &'a str, path: &'a PathBuf) -> LintContext<'a> {
+    fn create_test_context<'a>(content: &'a str, path: &'a std::path::Path) -> LintContext<'a> {
         LintContext::new(path, content)
     }
 

@@ -2,18 +2,13 @@ use clap::{Parser, Subcommand, ValueEnum};
 use std::path::PathBuf;
 
 /// Output format for linting results
-#[derive(Debug, Clone, ValueEnum)]
+#[derive(Debug, Clone, ValueEnum, Default)]
 pub enum OutputFormat {
     /// Human-readable output with colors
+    #[default]
     Human,
     /// JSON format for machine processing
     Json,
-}
-
-impl Default for OutputFormat {
-    fn default() -> Self {
-        Self::Human
-    }
 }
 
 /// Command-line interface for the YL YAML linter

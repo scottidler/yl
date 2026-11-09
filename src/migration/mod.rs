@@ -388,8 +388,10 @@ clean_content: "value"
 
     #[test]
     fn test_generate_migration_report() {
-        let mut config = Config::default();
-        config.extends = Some("default".to_string());
+        let config = Config {
+            extends: Some("default".to_string()),
+            ..Default::default()
+        };
 
         let report = YamllintMigrator::generate_migration_report("original", &config).unwrap();
 

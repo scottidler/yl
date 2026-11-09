@@ -120,7 +120,7 @@ impl IntegrationTestHarness {
             let entry = entry?;
             if entry.path().extension().and_then(|s| s.to_str()) == Some("yaml") {
                 let result = self.yl_runner.run_enhanced_test(
-                    &Path::new("tests/integration/configs/yl/enhanced.yaml"),
+                    Path::new("tests/integration/configs/yl/enhanced.yaml"),
                     &entry.path(),
                     EnhancedMode::Enhanced,
                 )?;
@@ -141,7 +141,7 @@ impl IntegrationTestHarness {
             let entry = entry?;
             if entry.path().extension().and_then(|s| s.to_str()) == Some("yaml") {
                 let result = self.yl_runner.run_enhanced_test(
-                    &Path::new("tests/integration/configs/yl/enhanced.yaml"),
+                    Path::new("tests/integration/configs/yl/enhanced.yaml"),
                     &entry.path(),
                     EnhancedMode::Enhanced,
                 )?;
@@ -162,7 +162,7 @@ impl IntegrationTestHarness {
             let entry = entry?;
             if entry.path().extension().and_then(|s| s.to_str()) == Some("yaml") {
                 let result = self.yl_runner.run_enhanced_test(
-                    &Path::new("tests/integration/configs/yl/enhanced.yaml"),
+                    Path::new("tests/integration/configs/yl/enhanced.yaml"),
                     &entry.path(),
                     EnhancedMode::Enhanced,
                 )?;

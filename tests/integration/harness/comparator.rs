@@ -153,14 +153,14 @@ impl ResultComparator {
         let mut failures = Vec::new();
 
         // Check expected problem count
-        if let Some(expected_count) = expected.expected_problem_count {
-            if result.problems.len() != expected_count {
-                failures.push(format!(
-                    "Expected {} problems, found {}",
-                    expected_count,
-                    result.problems.len()
-                ));
-            }
+        if let Some(expected_count) = expected.expected_problem_count
+            && result.problems.len() != expected_count
+        {
+            failures.push(format!(
+                "Expected {} problems, found {}",
+                expected_count,
+                result.problems.len()
+            ));
         }
 
         // Check that expected rules were triggered

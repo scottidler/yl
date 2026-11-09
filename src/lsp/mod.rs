@@ -264,8 +264,7 @@ mod tests {
         ];
 
         // Create a temporary server instance for testing (we'll use a dummy client)
-        let (_service, _socket) =
-            tower_lsp::LspService::new(|client| YlLanguageServer::new(client));
+        let (_service, _socket) = tower_lsp::LspService::new(YlLanguageServer::new);
 
         // Test the conversion logic by creating diagnostics manually
         let diagnostics: Vec<Diagnostic> = problems
@@ -312,9 +311,7 @@ mod tests {
     #[test]
     fn test_lsp_service_creation() {
         // Test that we can create the LSP service
-        let (_service, _socket) =
-            tower_lsp::LspService::new(|client| YlLanguageServer::new(client));
+        let (_service, _socket) = tower_lsp::LspService::new(YlLanguageServer::new);
         // If we get here without panicking, the service was created successfully
-        assert!(true);
     }
 }

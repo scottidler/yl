@@ -285,7 +285,7 @@ impl TestReporter {
             r.test_results.iter().any(|t| {
                 matches!(t.status, TestStatus::Error)
                     || (matches!(t.status, TestStatus::Failed)
-                        && t.comparison_result.as_ref().map_or(false, |c| {
+                        && t.comparison_result.as_ref().is_some_and(|c| {
                             matches!(c.severity, CompatibilitySeverity::Incompatible)
                         }))
             })

@@ -546,7 +546,7 @@ impl CommentsRule {
         let double_quotes = before_hash.matches('"').count();
 
         // If we have an odd number of quotes before the #, we're likely inside a string
-        single_quotes % 2 == 0 && double_quotes % 2 == 0
+        single_quotes.is_multiple_of(2) && double_quotes.is_multiple_of(2)
     }
 }
 
@@ -555,7 +555,7 @@ mod tests {
     use super::*;
     use std::path::PathBuf;
 
-    fn create_test_context<'a>(content: &'a str, path: &'a PathBuf) -> LintContext<'a> {
+    fn create_test_context<'a>(content: &'a str, path: &'a std::path::Path) -> LintContext<'a> {
         LintContext::new(path, content)
     }
 

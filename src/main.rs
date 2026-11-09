@@ -216,94 +216,6 @@ fn filter_results(
         .collect()
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::linter::{Level, Problem};
-    use std::path::PathBuf;
-
-    #[test]
-    fn test_parse_config_value() {
-        assert_eq!(parse_config_value("true").unwrap(), ConfigValue::Bool(true));
-        assert_eq!(
-            parse_config_value("false").unwrap(),
-            ConfigValue::Bool(false)
-        );
-        assert_eq!(parse_config_value("42").unwrap(), ConfigValue::Int(42));
-        assert_eq!(
-            parse_config_value("hello").unwrap(),
-            ConfigValue::String("hello".to_string())
-        );
-    }
-
-    #[test]
-    fn test_filter_results_all() {
-        let cli = Cli {
-            errors_only: false,
-            ..Default::default()
-        };
-        let results = vec![(
-            PathBuf::from("test.yaml"),
-            vec![
-                Problem::new(1, 1, Level::Error, "rule1", "error"),
-                Problem::new(2, 1, Level::Warning, "rule2", "warning"),
-            ],
-        )];
-
-        let filtered = filter_results(results.clone(), &cli);
-        assert_eq!(filtered.len(), 1);
-        assert_eq!(filtered[0].1.len(), 2);
-    }
-
-    #[test]
-    fn test_filter_results_errors_only() {
-        let cli = Cli {
-            errors_only: true,
-            ..Default::default()
-        };
-        let results = vec![(
-            PathBuf::from("test.yaml"),
-            vec![
-                Problem::new(1, 1, Level::Error, "rule1", "error"),
-                Problem::new(2, 1, Level::Warning, "rule2", "warning"),
-            ],
-        )];
-
-        let filtered = filter_results(results, &cli);
-        assert_eq!(filtered.len(), 1);
-        assert_eq!(filtered[0].1.len(), 1);
-        assert_eq!(filtered[0].1[0].level, Level::Error);
-    }
-
-    #[test]
-    fn test_apply_cli_overrides_disable() {
-        let mut config = Config::default();
-        let cli = Cli {
-            disable: vec!["line-length".to_string()],
-            ..Default::default()
-        };
-
-        apply_cli_overrides(&mut config, &cli).expect("Failed to apply overrides");
-
-        let rule_config = config.rules.get("line-length").unwrap();
-        assert!(!rule_config.enabled);
-    }
-
-    #[test]
-    fn test_apply_cli_overrides_set_param() {
-        let mut config = Config::default();
-        let cli = Cli {
-            set: vec!["line-length.max=120".to_string()],
-            ..Default::default()
-        };
-
-        apply_cli_overrides(&mut config, &cli).expect("Failed to apply overrides");
-
-        let rule_config = config.rules.get("line-length").unwrap();
-        assert_eq!(rule_config.get_int("max"), Some(120));
-    }
-}
-
 /// Handle subcommands
 async fn handle_subcommand(command: &Commands) -> Result<()> {
     match command {
@@ -426,4 +338,92 @@ fn handle_plugin_command(plugin_command: &PluginCommands) -> Result<()> {
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::linter::{Level, Problem};
+    use std::path::PathBuf;
+
+    #[test]
+    fn test_parse_config_value() {
+        assert_eq!(parse_config_value("true").unwrap(), ConfigValue::Bool(true));
+        assert_eq!(
+            parse_config_value("false").unwrap(),
+            ConfigValue::Bool(false)
+        );
+        assert_eq!(parse_config_value("42").unwrap(), ConfigValue::Int(42));
+        assert_eq!(
+            parse_config_value("hello").unwrap(),
+            ConfigValue::String("hello".to_string())
+        );
+    }
+
+    #[test]
+    fn test_filter_results_all() {
+        let cli = Cli {
+            errors_only: false,
+            ..Default::default()
+        };
+        let results = vec![(
+            PathBuf::from("test.yaml"),
+            vec![
+                Problem::new(1, 1, Level::Error, "rule1", "error"),
+                Problem::new(2, 1, Level::Warning, "rule2", "warning"),
+            ],
+        )];
+
+        let filtered = filter_results(results.clone(), &cli);
+        assert_eq!(filtered.len(), 1);
+        assert_eq!(filtered[0].1.len(), 2);
+    }
+
+    #[test]
+    fn test_filter_results_errors_only() {
+        let cli = Cli {
+            errors_only: true,
+            ..Default::default()
+        };
+        let results = vec![(
+            PathBuf::from("test.yaml"),
+            vec![
+                Problem::new(1, 1, Level::Error, "rule1", "error"),
+                Problem::new(2, 1, Level::Warning, "rule2", "warning"),
+            ],
+        )];
+
+        let filtered = filter_results(results, &cli);
+        assert_eq!(filtered.len(), 1);
+        assert_eq!(filtered[0].1.len(), 1);
+        assert_eq!(filtered[0].1[0].level, Level::Error);
+    }
+
+    #[test]
+    fn test_apply_cli_overrides_disable() {
+        let mut config = Config::default();
+        let cli = Cli {
+            disable: vec!["line-length".to_string()],
+            ..Default::default()
+        };
+
+        apply_cli_overrides(&mut config, &cli).expect("Failed to apply overrides");
+
+        let rule_config = config.rules.get("line-length").unwrap();
+        assert!(!rule_config.enabled);
+    }
+
+    #[test]
+    fn test_apply_cli_overrides_set_param() {
+        let mut config = Config::default();
+        let cli = Cli {
+            set: vec!["line-length.max=120".to_string()],
+            ..Default::default()
+        };
+
+        apply_cli_overrides(&mut config, &cli).expect("Failed to apply overrides");
+
+        let rule_config = config.rules.get("line-length").unwrap();
+        assert_eq!(rule_config.get_int("max"), Some(120));
+    }
 }

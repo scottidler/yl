@@ -64,10 +64,10 @@ impl YamllintRunner {
         let candidates = vec!["yamllint", "/usr/local/bin/yamllint", "/usr/bin/yamllint"];
 
         for candidate in candidates {
-            if let Ok(output) = Command::new(candidate).arg("--version").output() {
-                if output.status.success() {
-                    return Ok(PathBuf::from(candidate));
-                }
+            if let Ok(output) = Command::new(candidate).arg("--version").output()
+                && output.status.success()
+            {
+                return Ok(PathBuf::from(candidate));
             }
         }
 

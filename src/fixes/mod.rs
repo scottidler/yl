@@ -58,7 +58,7 @@ impl FixEngine {
                 let rule_problems = rule_problems.get(rule_id).unwrap();
                 // Sort problems in reverse line order to maintain positions when fixing
                 let mut sorted_problems = rule_problems.clone();
-                sorted_problems.sort_by(|a, b| b.line.cmp(&a.line));
+                sorted_problems.sort_by_key(|p| std::cmp::Reverse(p.line));
 
                 for problem in sorted_problems {
                     if fix.can_fix(problem) {

@@ -193,7 +193,7 @@ impl Config {
         let mut config = Self::default();
 
         // Make all rules errors
-        for (_, rule_config) in config.rules.iter_mut() {
+        for rule_config in config.rules.values_mut() {
             rule_config.level = crate::linter::Level::Error;
         }
 
@@ -205,7 +205,7 @@ impl Config {
         let mut config = Self::default();
 
         // Make most rules warnings
-        for (_, rule_config) in config.rules.iter_mut() {
+        for rule_config in config.rules.values_mut() {
             rule_config.level = crate::linter::Level::Warning;
         }
 

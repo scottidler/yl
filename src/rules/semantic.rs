@@ -517,7 +517,7 @@ mod tests {
     use super::*;
     use std::path::PathBuf;
 
-    fn create_test_context<'a>(content: &'a str, path: &'a PathBuf) -> LintContext<'a> {
+    fn create_test_context<'a>(content: &'a str, path: &'a std::path::Path) -> LintContext<'a> {
         LintContext::new(path, content)
     }
 
